@@ -2,22 +2,25 @@ import {
     Checkbox,
     FormControl,
     FormControlLabel,
+    IconButton,
     InputLabel,
     MenuItem,
     Select,
     SelectChangeEvent,
     Slider,
     Switch,
+    Tooltip,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import style from './style.module.css';
-import { type TrainingSettings } from '../../state/trainer';
+import { trainerJobIdAtom, type TrainingSettings } from '../../state/trainer';
 import { uiDeveloperMode } from '../../state/uiState';
 import { Help } from '@genai-fi/base';
 import { loadedModelAtom } from '../../state/model';
 import { useState } from 'react';
 import { lowEndDevice } from '../../state/device';
+import RestartAltIcon from '@mui/icons-material/RestartAlt';
 
 interface Props {
     settings: TrainingSettings;
@@ -30,12 +33,23 @@ export function SettingsForm({ settings, setSettings }: Props) {
     const [advanced, setAdvanced] = useState<boolean>(false);
     const model = useAtomValue(loadedModelAtom);
     const lowEnd = useAtomValue(lowEndDevice);
+    const setTrainingJobId = useSetAtom(trainerJobIdAtom);
 
     const showDev = devMode || advanced;
 
     return (
         <div className="sidePanel">
             <h2>{t('app.settings.training')}</h2>
+            <div className={style.toolbuttons}>
+                <Tooltip
+                    title={t('app.settings.resetTrainingJob')}
+                    arrow
+                >
+                    <IconButton onClick={() => setTrainingJobId(null)}>
+                        <RestartAltIcon />
+                    </IconButton>
+                </Tooltip>
+            </div>
             <FormControl className={style.sliderControl}>
                 <div
                     id="epochs-label"

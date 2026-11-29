@@ -42,3 +42,8 @@
     align-items: center;
     gap: 1rem;
 }
+
+.toolbuttons {
+    display: flex;
+    gap: 0.5rem;
+}

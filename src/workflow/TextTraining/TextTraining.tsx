@@ -52,7 +52,7 @@ export default function TextTraining({ autoTokenise = false }: Props) {
     const auditMode = useAtomValue(uiAuditOutput);
     const idRef = useRef(trainerJobId);
 
-    if (!idRef.current) {
+    if (!idRef.current || trainerJobId === null) {
         idRef.current = trainerJobId;
     }
 

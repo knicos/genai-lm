@@ -53,6 +53,7 @@
         },
         "settings": {
             "title": "Settings",
+            "resetTrainingJob": "Restart training",
             "general": "General",
             "developer": "Developer",
             "llmAPI": "LLM API",
