@@ -21,7 +21,7 @@
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.0",
         "@genai-fi/base": "^6.3.1",
-        "@genai-fi/nanogpt": "^1.7.0",
+        "@genai-fi/nanogpt": "^1.7.2",
         "@lmstudio/sdk": "^2.1.0",
         "@mui/icons-material": "^9.3.1",
         "@mui/material": "^9.3.1",
